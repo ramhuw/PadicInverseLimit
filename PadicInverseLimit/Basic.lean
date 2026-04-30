@@ -10,15 +10,35 @@ def PadicInvLimSubring : Subring (∀ n : ℕ, ZMod (p ^ n)) where
   carrier := {s | ∀ m n : ℕ, (h : m ≤ n) →
   ZMod.castHom (Nat.pow_dvd_pow p h) (ZMod (p ^ m)) (s n) = s m}
   mul_mem' := by
-    sorry
+    intro a b ha hb m n hmn
+    simp only [Pi.mul_apply, ZMod.castHom_apply]
+    rw [ZMod.cast_mul (Nat.pow_dvd_pow p hmn)]
+    have h1 : (a n).cast = a m := by
+      exact ha m n hmn
+    have h2 : (b n).cast = b m := by
+      exact hb m n hmn
+    rw [h1, h2]
   one_mem' := by
-    sorry
+    intro m n hmn
+    exact ZMod.cast_one (Nat.pow_dvd_pow p hmn)
   add_mem' := by
-    sorry
+    intro a b ha hb m n hmn
+    simp only [Pi.add_apply, ZMod.castHom_apply]
+    rw [ZMod.cast_add (Nat.pow_dvd_pow p hmn)]
+    have h1 : (a n).cast = a m := by
+      exact ha m n hmn
+    have h2 : (b n).cast = b m := by
+      exact hb m n hmn
+    rw [h1, h2]
   zero_mem' := by
-    sorry
+    intro m n hmn
+    exact ZMod.cast_zero
   neg_mem' := by
-    sorry
+    intro x hx m n hmn
+    simp only [Pi.neg_apply, ZMod.castHom_apply]
+    rw [ZMod.cast_neg (Nat.pow_dvd_pow p hmn) (x n)]
+    simp only [neg_inj]
+    exact hx m n hmn
 
 -- Define p-adic integers as a type by coercion
 def PadicInvLim : Type :=
