@@ -52,12 +52,42 @@ instance : CommRing (PadicInvLim p) :=
 
 
 -- Projection to the finite groups
-def proj (n : ℕ) : PadicInvLim p →+* ZMod (p ^ n) :=
-  sorry
+def proj (n : ℕ) : PadicInvLim p →+* ZMod (p ^ n) where
+  toFun s := s.val n
+  map_one' := by
+    rfl
+  map_zero' := by
+    rfl
+  map_add' x y := by
+    rfl
+  map_mul' x y := by
+    rfl
 
 -- Embedding of the integers
-def fromInt : ℤ →+* PadicInvLim p :=
+def fromInt : ℤ →+* PadicInvLim p where
+  toFun x := ⟨fun n => (↑x : ZMod (p ^ n)), by
+    intro m n hmn
+    simp only [map_intCast]⟩
+  map_one' := by
+    apply Subtype.ext
+    simp only [Int.cast_one]
+    rfl
+  map_zero' := by
+    apply Subtype.ext
+    simp only [Int.cast_zero]
+    rfl
+  map_mul' x y := by
+    apply Subtype.ext
+    simp only [Int.cast_mul]
+    rfl
+  map_add' x y := by
+    apply Subtype.ext
+    simp only [Int.cast_add]
+    rfl
+
+def fromZp : PadicInvLim p →+* ℤ_[p] where
   sorry
+
 
 -- Next: define the from and into function to ℤ_[p] in Mathlib
 
